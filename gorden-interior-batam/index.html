@@ -155,6 +155,8 @@ body.lb-open{overflow:hidden}
 .alert h2{font-size:clamp(18px,2.6vw,22px);color:var(--warn)}
 .alert p{margin-top:4px}
 .kpi .up{font-size:12.5px;font-weight:700;color:var(--good)}
+.alert.ok{background:var(--good-bg);border-color:var(--good)}
+.alert.ok h2{color:var(--good)}
 .inv.unpaid{border-color:#f59e0b;background:var(--warn-bg)}
 .inv .ph{display:grid;place-items:center;aspect-ratio:3/4;border-radius:6px;border:1px dashed var(--warn);color:var(--warn);font-weight:800;font-size:13px;text-align:center;padding:6px}
 </style>
@@ -179,17 +181,17 @@ body.lb-open{overflow:hidden}
     </div>
     <div class="status">
       <span class="pill good">● Website aktif</span>
-      <span class="pill bad">Belum dibayar</span>
-      <span class="pill warn">Aktif sampai 23 Des 2026</span>
+      <span class="pill good">Lunas · paket 1 tahun</span>
+      <span class="pill good">Aktif sampai 23 Des 2027</span>
       <span class="muted" style="font-size:13px">Data diambil 22 Des 2026</span>
     </div>
   </header>
 
-  <div class="alert" role="note">
-    <span class="ic" aria-hidden="true">⏰</span>
+  <div class="alert ok" role="note">
+    <span class="ic" aria-hidden="true">🎉</span>
     <div>
-      <h2>Website aktif sampai Rabu, 23 Desember 2026</h2>
-      <p>Perpanjangan bulan ketiga belum kami terima. Website akan nonaktif mulai 24 Desember. <a href="#bayar">Lihat cara perpanjang</a>.</p>
+      <h2>Terima kasih, perpanjangan 1 tahun sudah kami terima</h2>
+      <p>Pembayaran Rp 400.000 diterima 22 Des 2026. Website aktif sampai 23 Desember 2027. <a href="#invoice-des">Lihat invoice</a>.</p>
     </div>
   </div>
 
@@ -242,16 +244,16 @@ body.lb-open{overflow:hidden}
   <section>
     <div>
       <p class="eyebrow">Dokumen</p>
-      <h2>Tagihan website</h2>
+      <h2>Invoice website</h2>
     </div>
     <div class="inv-grid">
-      <article class="inv unpaid">
-        <div class="ph">Belum<br>dibayar</div>
+      <article class="inv" id="invoice-des">
+        <img src="invoice-tahunan.jpg" alt="Pratinjau invoice paket tahunan Gorden Interior Batam">
         <div class="inv-meta">
-          <span class="pill bad">Belum dibayar · paling lambat 23 Des 2026</span>
-          <h3>Bulan ketiga 23 Des 2026 – 23 Jan 2027</h3>
-          <p class="muted">Rp 100.000</p>
-          <div class="inv-btns"><a class="ibtn primary" href="#bayar">Cara bayar</a></div>
+          <span class="pill good">Lunas · 22 Des 2026</span>
+          <h3>Paket tahunan 23 Des 2026 – 23 Des 2027</h3>
+          <p class="muted">INV/KNL/2026/12/001 · Rp 400.000 (promo akhir tahun)</p>
+          <div class="inv-btns"><a class="ibtn primary" href="invoice-tahunan.pdf" target="_blank" rel="noopener">Lihat PDF</a><a class="ibtn" href="invoice-tahunan.pdf" target="_blank" rel="noopener" download>Download</a></div>
         </div>
       </article>
       <article class="inv">
@@ -275,20 +277,16 @@ body.lb-open{overflow:hidden}
     </div>
   </section>
 
-  <div class="renew" id="bayar">
+  <div class="renew">
     <div style="display:grid;gap:10px">
-      <p class="eyebrow" style="color:var(--sky)">Perpanjangan bulan ketiga</p>
-      <h2>Jaga website tetap tampil di Google</h2>
-      <p>Bulan ini website kakak muncul di Google hampir 2x lipat. Perpanjang hari ini supaya tidak terputus.</p>
-      <p><b>Rp 100.000</b> · 23 Des 2026 – 23 Jan 2027<br>Aktif sampai 23 Des, nonaktif mulai 24 Des 2026.</p>
+      <p class="eyebrow" style="color:var(--sky)">Paket tahunan aktif</p>
+      <h2>Terima kasih atas kepercayaannya 🙏</h2>
+      <p>Website Gorden Interior Batam aktif sampai <b>23 Desember 2027</b>. Kami tetap menjaga posisinya di Google selama setahun ke depan.</p>
     </div>
     <div class="box">
-      <span class="box-label">Pembayaran bisa lewat:</span>
-      <div class="pay"><span class="pay-name">BCA</span><b>6755409964</b><span class="pay-owner">a.n. Auliya Apriwiguna</span></div>
-      <div class="pay"><span class="pay-name">GoPay</span><b>089677058522</b><span class="pay-owner">a.n. Apri</span></div>
-      <div class="pay"><span class="pay-name">OVO</span><b>085156903721</b><span class="pay-owner">a.n. Auliya Apriwiguna</span></div>
-      <div class="pay"><span class="pay-name">Bank Jago</span><b>506606443730</b><span class="pay-owner">a.n. Auliya Apriwiguna</span></div>
-      <a class="btn" href="https://wa.me/62895636495441?text=Halo%20kak%2C%20saya%20mau%20perpanjang%20website%20Gorden%20Interior%20Batam%20bulan%20ketiga" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      <span class="box-label">Mau update foto, harga, atau info?</span>
+      <p style="font-size:14px">Kirim lewat WhatsApp, nanti kami yang masukkan ke website.</p>
+      <a class="btn" href="https://wa.me/62895636495441?text=Halo%20kak%2C%20saya%20mau%20update%20website%20Gorden%20Interior%20Batam" target="_blank" rel="noopener">Chat via WhatsApp</a>
       <span style="font-size:12.5px;color:#dbe6ff">WA: +62 895-6364-95441</span>
     </div>
   </div>
