@@ -257,7 +257,7 @@ th.num{text-align:right}
     </div>
     <p>Proyek yang sedang berjalan ini sekarang punya halaman khusus, lengkap dengan perkembangan dari 19 sampai 24 Desember: pembuatan bench, dinding dapur, sampai plafon motif kayu.</p>
     <div class="media"><div class="galeri"><figure><img src="jan/harvest-08.webp" alt="Area bench di tahap awal pengerjaan, Harvest City" loading="lazy"><figcaption><b>19 Des</b> · Area bench, tahap awal</figcaption></figure><figure><img src="jan/harvest-09.webp" alt="Bench permanen berbentuk L, Harvest City" loading="lazy"><figcaption><b>21 Des</b> · Bench mulai terbentuk</figcaption></figure><figure><img src="jan/harvest-10.webp" alt="Bukaan dinding ruang dalam, Harvest City" loading="lazy"><figcaption><b>23 Des</b> · Bukaan dinding ruang dalam</figcaption></figure><figure><img src="jan/harvest-11.webp" alt="Plafon motif kayu, Harvest City" loading="lazy"><figcaption><b>24 Des</b> · Plafon motif kayu</figcaption></figure></div>
-    <div class="klip"><figure class="vid"><video src="jan/harvest-city-area-belakang.mp4" poster="jan/harvest-city-area-belakang.webp" controls muted playsinline preload="none" aria-label="Dapur &amp; area bench, 23 Des"></video><figcaption><b>23 Des</b> · Dapur &amp; area bench</figcaption></figure><figure class="vid"><video src="jan/harvest-city-24-desember.mp4" poster="jan/harvest-city-24-desember.webp" controls muted playsinline preload="none" aria-label="Plafon &amp; dinding, 24 Des"></video><figcaption><b>24 Des</b> · Plafon &amp; dinding</figcaption></figure></div></div>
+    <div class="klip"><figure class="vid"><video src="jan/harvest-city-area-belakang.mp4" poster="jan/harvest-city-area-belakang.webp" controls playsinline preload="none" aria-label="Dapur &amp; area bench, 23 Des"></video><figcaption><b>23 Des</b> · Dapur &amp; area bench</figcaption></figure><figure class="vid"><video src="jan/harvest-city-24-desember.mp4" poster="jan/harvest-city-24-desember.webp" controls playsinline preload="none" aria-label="Plafon &amp; dinding, 24 Des"></video><figcaption><b>24 Des</b> · Plafon &amp; dinding</figcaption></figure></div></div>
     <p><a class="ibtn" href="https://akaaconstruction.web.id/proyek/renovasi-dapur-bench-harvest-city" target="_blank" rel="noopener">Buka halaman proyek</a></p>
   </section>
 
@@ -268,7 +268,7 @@ th.num{text-align:right}
     </div>
     <p>Halaman SN House sekarang memuat 22 update, dari pekerjaan struktur di bulan Mei sampai plafon, lampu, keramik, kolam, dan area lift di bulan Desember.</p>
     <div class="media"><div class="galeri"><figure><img src="jan/sn-26.webp" alt="Pemasangan plafon PVC, SN House" loading="lazy"><figcaption><b>22 Des</b> · Pemasangan plafon PVC</figcaption></figure><figure><img src="jan/sn-25.webp" alt="Dinding kolam, SN House" loading="lazy"><figcaption><b>22 Des</b> · Dinding kolam</figcaption></figure><figure><img src="jan/sn-17.webp" alt="Koridor lantai 2 dengan lampu tersembunyi, SN House" loading="lazy"><figcaption><b>23 Des</b> · Koridor lantai 2</figcaption></figure><figure><img src="jan/sn-21.webp" alt="Pemasangan keramik dinding, SN House" loading="lazy"><figcaption><b>23 Des</b> · Keramik dinding</figcaption></figure></div>
-    <div class="klip"><figure class="vid"><video src="jan/sn-house-22-desember.mp4" poster="jan/sn-house-22-desember.webp" controls muted playsinline preload="none" aria-label="Progress villa, 22 Des"></video><figcaption><b>22 Des</b> · Progress villa</figcaption></figure><figure class="vid"><video src="jan/koridor-sn-house.mp4" poster="jan/koridor-sn-house.webp" controls muted playsinline preload="none" aria-label="Koridor lantai 2, 23 Des"></video><figcaption><b>23 Des</b> · Koridor lantai 2</figcaption></figure></div></div>
+    <div class="klip"><figure class="vid"><video src="jan/sn-house-22-desember.mp4" poster="jan/sn-house-22-desember.webp" controls playsinline preload="none" aria-label="Progress villa, 22 Des"></video><figcaption><b>22 Des</b> · Progress villa</figcaption></figure><figure class="vid"><video src="jan/koridor-sn-house.mp4" poster="jan/koridor-sn-house.webp" controls playsinline preload="none" aria-label="Koridor lantai 2, 23 Des"></video><figcaption><b>23 Des</b> · Koridor lantai 2</figcaption></figure></div></div>
     <p><a class="ibtn" href="https://akaaconstruction.web.id/proyek/sn-house-rancamaya" target="_blank" rel="noopener">Buka halaman proyek</a></p>
   </section>
 
@@ -705,6 +705,10 @@ document.querySelectorAll('a.ibtn[download]').forEach(a=>{
 })();
 </script>
 <script>
+// Hanya satu video yang berbunyi: saat satu diputar, yang lain dijeda.
+document.querySelectorAll('#jan video').forEach(v => v.addEventListener('play', () => {
+  document.querySelectorAll('#jan video').forEach(o => { if (o !== v) o.pause(); });
+}));
 // Dropdown bulan: tampilkan laporan bulan yang dipilih, ingat pilihan lewat #jan / #des / #nov.
 (() => {
   const sel = document.getElementById('pilih-bulan');
